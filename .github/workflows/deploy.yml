@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: pages
@@ -16,6 +15,7 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     steps:
       - uses: actions/checkout@v4
 
@@ -27,33 +27,17 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      # Push built dist/ to gh-pages branch (only compiled assets, not source)
-      - name: Deploy to gh-pages branch
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          force_orphan: true
-
-      # Point GitHub Pages at the gh-pages branch (fixes blank page from serving dev index.html)
-      - name: Configure GitHub Pages source
+      - name: Copy built site for GitHub Pages (main branch)
         run: |
-          set -e
-          API="https://api.github.com/repos/${{ github.repository }}/pages"
-          BODY='{"build_type":"legacy","source":{"branch":"gh-pages","path":"/"}}'
-          CODE=$(curl -s -o /tmp/pages-response.json -w "%{http_code}" -X PUT \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "$API" -d "$BODY")
-          if [ "$CODE" = "404" ]; then
-            curl -sf -X POST \
-              -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-              -H "Accept: application/vnd.github+json" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "$API" -d "$BODY"
-          elif [ "$CODE" != "200" ] && [ "$CODE" != "204" ]; then
-            echo "Pages config returned HTTP $CODE"
-            cat /tmp/pages-response.json
-            exit 1
-          fi
+          mkdir -p assets
+          cp dist/assets/app.js assets/
+          cp dist/assets/app.css assets/
+          cp dist/index.dev.html index.html
+
+      - name: Commit production build
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ index.html
+          git diff --staged --quiet || git commit -m "chore: update production build [skip ci]"
+          git push
