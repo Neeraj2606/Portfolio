@@ -67,3 +67,6 @@ build/
 node_modules/
 dist/
 *.tsbuildinfo
+
+# Local helper scripts
+*.command
