@@ -63,3 +63,7 @@ build/
 # Backup files
 *.bak
 *.backup 
+# Dependencies & build
+node_modules/
+dist/
+*.tsbuildinfo
