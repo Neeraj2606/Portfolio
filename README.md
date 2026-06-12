@@ -1,6 +1,6 @@
 # Neeraj Chaudhari Portfolio Website
 
-Welcome to my professional portfolio website! This site showcases my skills, projects, education, experience, and contact information in a modern, interactive format.
+Welcome to my professional portfolio website! This site showcases my experience, projects, skills, education, and contact information in a modern, interactive format.
 
 **Live Site:** [https://neeraj2606.github.io/Portfolio/](https://neeraj2606.github.io/Portfolio/)
 
@@ -9,41 +9,47 @@ Welcome to my professional portfolio website! This site showcases my skills, pro
 ## Contents
 
 ### About Me
-- Data Analyst, Data Scientist & Data Engineer
-- MS in Data Science, Rutgers University
-- Passionate about transforming data into actionable insights, building robust data pipelines, and developing predictive models.
-
-### Technical Skills
-- **Programming:** Python, SQL, R, C
-- **Machine Learning & AI:** Scikit-Learn, TensorFlow, PyTorch, Deep Learning, NLP, Computer Vision
-- **Data Analysis & Statistics:** Pandas, NumPy, Statistical Analysis, Causal Inference, A/B Testing, EDA
-- **Data Engineering:** ETL, PostgreSQL, Couchbase, APIs, Flask, FastAPI
-- **Visualization & BI:** Power BI, Tableau, Matplotlib, Seaborn, ggplot2, Excel
-- **Tools & Development:** Streamlit, Git, Docker, React.js, OpenCV
-
-### Projects
-- **Clarity: AI-Powered Data Quality Platform**  
-  Automated data cleaning, profiling, and validation for enterprise datasets. AI-powered fuzzy duplicate detection. Reduced data cleaning time by 60%.
-- **Fast Tweet Search Application**  
-  Scalable system for processing and storing over 1M tweets. Real-time analytics and advanced data retrieval.
-- **Causal Impact of Growth-Mindset**  
-  Analyzed intervention data for 10,000+ students. Used OLS regression and propensity score analysis to estimate causal effects.
-
-### Education
-- **MS in Data Science** — Rutgers University, New Brunswick (Sep. 2023 – May 2025)
-  - Relevant Coursework: Probability and Statistical Inference, Financial Data Mining, Database Management, NLP, Data Structures and Algorithms, Statistical Modeling, Regression and Time Series Analysis, Data Analysis and Visualization
-- **BTech in Electronics and Telecommunication** — KJ Somaiya College of Engineering (Aug. 2019 – May 2023)
+- Data & AI Specialist — AI Engineer at Lawn Buddies, NJ
+- MS in Data Science, Rutgers University (2025)
+- Experience across the full data lifecycle: AWS data pipelines, ETL workflows, LLM-based automation, and BI dashboards
+- $350,000+ in revenue generated to date through autonomous multi-agent AI systems
 
 ### Experience
+- **AI Engineer, Lawn Buddies** (Jan 2026 – Present)
+  - Generated $350,000+ in incremental revenue with an autonomous multi-agent AI sales system.
+  - Automated 100% of lead qualification and intent routing across SMS, chat, and email, cutting support ticket volume by 80%.
+  - Built a predictive soil-moisture and watering advisory engine with Python (FastAPI) and meteorological APIs.
 - **Data Analyst Intern, The Head Story** (Jun 2021 – Nov 2021)
-  - Developed and automated Power BI dashboards and reporting pipelines, reducing manual effort by 40%.
-  - Analyzed marketing and product KPIs to drive business decisions.
+  - Queried and transformed millions of user interaction records with SQL and Python.
+  - Automated interactive Tableau and Power BI dashboards for acquisition, retention, and conversion funnels.
+
+### Projects
+- **DineSafe: Public Health & Allergy Dining Advisor**
+  End-to-end pipeline with Python, DuckDB, and AWS (S3, Glue, Athena). LLM analytics over 1M+ Yelp reviews powering an AI "Allergy Friendliness Score" Tableau dashboard.
+- **Clarity: AI-Powered Data Quality & Validation Platform**
+  Full-stack Python/Streamlit app with Great Expectations and dbt-style validation, improving trust in experimental data by 70%.
+- **Causal Impact of Growth-Mindset Intervention**
+  OLS regression and propensity score matching quantifying a 0.41 SD improvement in achievement outcomes.
+- **Fast Tweet Search Application**
+  Scalable search over 1M+ tweets with Couchbase, PostgreSQL, and Streamlit; 70% lower query latency.
+
+### Technical Skills
+- **Data Analysis & Experimentation:** A/B Testing, Hypothesis Design, Statistical Modeling, Causal Inference, KPI Reporting
+- **AI & LLM Engineering:** Multi-Agent Systems, LLM Automation, FastAPI, Predictive Modeling
+- **Programming & Tools:** Python, SQL, R, Git, dbt
+- **Databases & Visualization:** BigQuery, PostgreSQL, Snowflake, Tableau, Power BI, Mode Analytics, Looker
+- **Cloud & Data Engineering:** AWS, ETL Pipelines, Data Modeling, Data Validation, Streamlit
+
+### Education
+- **MS in Data Science** — Rutgers University, New Brunswick (Sep 2023 – Oct 2025)
+- **BTech in Electronics and Telecommunication** — K J Somaiya College of Engineering (Aug 2019 – May 2023)
 
 ### Contact
 - **Email:** cmneeraj.26@gmail.com
 - **LinkedIn:** [linkedin.com/in/neeraj-chaudhari](https://linkedin.com/in/neeraj-chaudhari)
-- **Phone:** (732) 558-8250
+- **GitHub:** [github.com/Neeraj2606](https://github.com/Neeraj2606)
+- **Phone:** +1 (732) 558-8250
 
 ---
 
-> This website is built with HTML, CSS (Tailwind), and JavaScript, and is fully responsive and cross-browser compatible. 
+> Built with vanilla HTML, CSS, and JavaScript — fully responsive, with light/dark themes and no framework dependencies.

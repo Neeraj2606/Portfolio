@@ -1,1113 +1,362 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neeraj Chaudhari - Data Analyst, Data Scientist & Data Engineer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- CSS Reset/Normalize for cross-browser consistency -->
-    <style>
-        /* CSS Reset - Normalize default browser styles */
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-        
-        html {
-            line-height: 1.15;
-            -webkit-text-size-adjust: 100%;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            /* Force consistent zoom level across browsers - very zoomed out */
-            zoom: 0.5;
-            -ms-zoom: 0.5;
-            -webkit-zoom: 0.5;
-            /* Ensure consistent font scaling */
-            font-size: 16px;
-        }
-        
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: inherit;
-            /* Force consistent scaling */
-            transform: scale(1);
-            -webkit-transform: scale(1);
-            -ms-transform: scale(1);
-            /* Prevent browser zoom adjustments */
-            min-height: 100vh;
-            width: 100%;
-        }
-        
-        /* Remove default margins and padding */
-        h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, blockquote, figure, figcaption {
-            margin: 0;
-            padding: 0;
-        }
-        
-        /* Remove list styles */
-        ul, ol {
-            list-style: none;
-        }
-        
-        /* Remove default button styles */
-        button, input, select, textarea {
-            font-family: inherit;
-            font-size: inherit;
-            line-height: inherit;
-            margin: 0;
-        }
-        
-        /* Remove default link styles */
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-        
-        /* Remove default table styles */
-        table {
-            border-collapse: collapse;
-            border-spacing: 0;
-        }
-        
-        /* Remove default image styles */
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-        
-        /* Safari-specific fixes */
-        @supports (-webkit-appearance: none) {
-            /* Fix for Safari button styling */
-            button {
-                -webkit-appearance: none;
-                appearance: none;
-            }
-            
-            /* Fix for Safari input styling */
-            input[type="text"], input[type="email"], input[type="password"], textarea {
-                -webkit-appearance: none;
-                appearance: none;
-            }
-        }
-        
-        /* Firefox-specific fixes */
-        @-moz-document url-prefix() {
-            /* Fix for Firefox button styling */
-            button {
-                background: none;
-                border: none;
-            }
-        }
-        
-        /* Safari-specific zoom and scaling fixes */
-        @supports (-webkit-appearance: none) and (not (overflow: -webkit-marquee)) {
-            html {
-                /* Force Safari to use consistent zoom */
-                -webkit-text-size-adjust: 100% !important;
-                text-size-adjust: 100% !important;
-            }
-            
-            body {
-                /* Prevent Safari from applying its own scaling */
-                -webkit-transform: none !important;
-                transform: none !important;
-            }
-        }
-        
-        /* Ensure consistent viewport handling */
-        @media screen and (max-width: 768px) {
-            html {
-                font-size: 16px !important;
-                -webkit-text-size-adjust: 100% !important;
-                text-size-adjust: 100% !important;
-            }
-        }
-    </style>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        'slate': {
-                            50: '#f8fafc',
-                            100: '#f1f5f9',
-                            200: '#e2e8f0',
-                            300: '#cbd5e1',
-                            400: '#94a3b8',
-                            500: '#64748b',
-                            600: '#475569',
-                            700: '#334155',
-                            800: '#1e293b',
-                            900: '#0f172a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html { font-size: 24px; }
-        body { font-size: 1.3rem; }
-        h1, .font-bold.text-4xl { font-size: 3.5rem; }
-        h2, .font-bold.text-2xl { font-size: 2.5rem; }
-        h3 { font-size: 1.4rem; }
-        .max-w-screen-2xl, .max-w-7xl, .max-w-2xl { max-width: 1400px !important; }
-        .profile-img { width: 260px; height: 260px; object-fit: cover; border-radius: 50%; box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
-        .skills-interactive span {
-            transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
-            cursor: pointer;
-        }
-        .skills-section-group {
-            margin-bottom: 0.5rem;
-        }
-        .skills-section-group h3 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            letter-spacing: 0.01em;
-        }
-        .skill-pill, .exp-skill-pill {
-            display: inline-block;
-            background: #2563eb;
-            color: #fff;
-            border-radius: 9999px;
-            padding: 0.5em 1.2em;
-            font-size: 1.18rem;
-            font-weight: 600;
-            margin: 0.35em 0.5em 0.35em 0;
-            letter-spacing: 0.01em;
-            transition: background 0.22s, color 0.22s, box-shadow 0.22s, transform 0.22s;
-            box-shadow: 0 2px 8px rgba(37,99,235,0.10);
-            cursor: pointer;
-        }
-        .skill-pill:hover, .exp-skill-pill:hover {
-            background: #ff8800;
-            color: #fff;
-            box-shadow: 0 8px 24px rgba(255,136,0,0.18);
-            transform: scale(1.12) translateY(-2px);
-            z-index: 2;
-        }
-        .project-tech-tag {
-            display: inline-block;
-            background: #eaf2ff;
-            color: #1751c2;
-            border-radius: 2em;
-            padding: 0.55em 1.4em;
-            font-size: 1.18rem;
-            font-weight: 600;
-            margin: 0.25em 0.3em 0.25em 0;
-            letter-spacing: 0.01em;
-            transition: background 0.18s, color 0.18s, box-shadow 0.18s, transform 0.18s;
-            box-shadow: 0 2px 8px rgba(23,81,194,0.10);
-            cursor: pointer;
-        }
-        .project-tech-tag:hover {
-            background: #1751c2;
-            color: #fff;
-            box-shadow: 0 8px 24px rgba(23,81,194,0.18);
-            transform: scale(1.12) translateY(-2px);
-            z-index: 2;
-        }
-        .theme-toggle-btn {
-            position: fixed;
-            top: 24px;
-            right: 56px;
-            z-index: 100;
-            background: #fff;
-            color: #222;
-            border: none;
-            border-radius: 50%;
-            width: 48px;
-            height: 48px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.10);
-            font-size: 1.7rem;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s;
-        }
-        .theme-toggle-btn:hover {
-            background: #eaf2ff;
-            color: #4f8cff;
-        }
-        body.dark-mode {
-            background: #151821 !important;
-        }
-        body.dark-mode .section-card,
-        body.dark-mode .project-card {
-            background: #23283a !important;
-            color: #f3f6fa !important;
-            box-shadow: 0 4px 32px rgba(0,0,0,0.25);
-            border: 1px solid #2d334d;
-        }
-        body.dark-mode .skill-pill, body.dark-mode .exp-skill-pill {
-            background: linear-gradient(90deg, #2d334d 0%, #4f8cff 100%) !important;
-            color: #f3f6fa !important;
-            box-shadow: 0 2px 12px rgba(79,140,255,0.10);
-            border: 1px solid #3a4060;
-        }
-        body.dark-mode .skill-pill:hover, body.dark-mode .exp-skill-pill:hover {
-            background: linear-gradient(90deg, #a259ff 0%, #ff6a88 100%) !important;
-            color: #fff !important;
-            box-shadow: 0 8px 24px rgba(162,89,255,0.18);
-        }
-        body.dark-mode .project-tech-tag {
-            background: #23283a !important;
-            color: #4f8cff !important;
-            border: 1px solid #3a4060;
-        }
-        body.dark-mode .project-tech-tag:hover {
-            background: #4f8cff !important;
-            color: #fff !important;
-        }
-        body.dark-mode .section-title-divider {
-            background: linear-gradient(90deg, #4f8cff 0%, #ff6a88 100%) !important;
-            opacity: 0.95;
-        }
-        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode .font-bold {
-            color: #f3f6fa !important;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.10);
-        }
-        section {
-            background: #f7faf9;
-        }
-        .section-card {
-            background: #fff;
-            border-radius: 1.5rem;
-            box-shadow: 0 2px 16px rgba(21,112,106,0.07);
-            padding: 2.5rem 2.5rem;
-            margin-left: auto;
-            margin-right: auto;
-            max-width: 1425px;
-            transition: transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s cubic-bezier(.22,1,.36,1);
-        }
-        .section-card:hover {
-            transform: scale(1.035) translateY(-8px);
-            box-shadow: 0 12px 40px rgba(21,112,106,0.18), 0 2px 16px rgba(21,112,106,0.07);
-            z-index: 2;
-        }
-        .project-card {
-            background: #fff;
-            border-radius: 1.5rem;
-            box-shadow: 0 2px 16px rgba(30,144,255,0.07);
-            padding: 2rem 2rem;
-            transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s cubic-bezier(.22,1,.36,1);
-        }
-        .project-card:hover {
-            transform: scale(1.045) translateY(-8px);
-            box-shadow: 0 12px 40px rgba(30,144,255,0.18), 0 2px 16px rgba(30,144,255,0.07);
-            z-index: 2;
-        }
-        
-        /* Projects Carousel Styles */
-        .projects-carousel-container {
-            overflow: hidden;
-            position: relative;
-            padding: 2rem 0;
-        }
-        
-        .projects-carousel {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-            align-items: center;
-        }
-        
-        .project-slide {
-            flex-shrink: 0;
-            transition: all 0.3s ease;
-        }
-        
-        .project-item {
-            transition: all 0.3s ease;
-            transform: scale(0.9);
-            opacity: 0.7;
-        }
-        
-        .project-item.center {
-            transform: scale(1.05);
-            opacity: 1;
-            box-shadow: 0 20px 60px rgba(30,144,255,0.25), 0 8px 32px rgba(30,144,255,0.15) !important;
-            border: 2px solid #1bbfa7;
-        }
-        
-        /* Project skills in single line */
-        .project-item .skills-interactive {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            gap: 0.5rem;
-            padding-bottom: 0.25rem;
-        }
-        
-        .project-item .exp-skill-pill {
-            flex-shrink: 0;
-            white-space: nowrap;
-            font-size: 0.875rem;
-            padding: 0.25rem 0.75rem;
-        }
-        
-        .project-nav-btn {
-            z-index: 10;
-            opacity: 0.8;
-        }
-        
-        .project-nav-btn:hover {
-            opacity: 1;
-            transform: translateY(-50%) scale(1.1);
-        }
-        
-        .project-dot {
-            cursor: pointer;
-        }
-        
-        .project-dot.active {
-            background-color: #1bbfa7 !important;
-        }
-        
-        body.dark-mode .project-nav-btn {
-            background: rgba(26, 30, 41, 0.8) !important;
-            color: #e6eaf3 !important;
-        }
-        
-        body.dark-mode .project-nav-btn:hover {
-            background: rgba(26, 30, 41, 1) !important;
-            color: #f3f6fa !important;
-        }
-        
-        body.dark-mode .project-dot {
-            background-color: #4a5568 !important;
-        }
-        
-        body.dark-mode .project-dot:hover {
-            background-color: #718096 !important;
-        }
-        
-        body.dark-mode .project-dot.active {
-            background-color: #4f8cff !important;
-        }
-        
-        body.dark-mode .project-item.center {
-            box-shadow: 0 20px 60px rgba(79,140,255,0.3), 0 8px 32px rgba(79,140,255,0.2) !important;
-            border: 2px solid #4f8cff;
-        }
-        .section-title-divider {
-            width: 80px;
-            height: 5px;
-            margin: 0.5rem auto 2.5rem auto;
-            border: none;
-            border-radius: 3px;
-            background: linear-gradient(90deg, #1bbfa7 0%, #15706a 100%);
-            opacity: 0.85;
-            display: block;
-        }
-        @media (min-width: 768px) {
-            .section-card {
-                max-width: 1425px;
-            }
-        }
-        @media (min-width: 1200px) {
-            .section-card {
-                max-width: 1425px;
-            }
-        }
-        .skills-section-group {
-            margin-bottom: 0.5rem;
-        }
-        .skills-section-group h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            letter-spacing: 0.01em;
-        }
-        .skill-pill {
-            display: inline-block;
-            background: #111;
-            color: #fff;
-            border-radius: 9999px;
-            padding: 0.5em 1.2em;
-            font-size: 1.08rem;
-            font-weight: 600;
-            margin: 0.15em 0.2em 0.15em 0;
-            letter-spacing: 0.01em;
-            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-        }
-        .skill-pill:hover {
-            background: #2563eb;
-            color: #fff;
-            box-shadow: 0 2px 8px rgba(37,99,235,0.15);
-        }
-        @media (min-width: 768px) {
-            .hero-flex { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
-            .hero-img-col { flex: 0 0 220px; display: flex; flex-direction: column; align-items: center; }
-            .hero-text-col { flex: 1 1 0%; }
-        }
-        body.dark-mode section#skills {
-            background: #1a1e29 !important;
-        }
-        body.dark-mode .section-title-divider {
-            background: linear-gradient(90deg, #4f8cff 0%, #ff6a88 100%) !important;
-            opacity: 0.95;
-        }
-        body.dark-mode #skills h2,
-        body.dark-mode #skills h3 {
-            color: #f3f6fa !important;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.10);
-        }
-        body.dark-mode .skills-section-group h3 {
-            color: #b6c3e0 !important;
-            font-weight: 700;
-        }
-        body.dark-mode,
-        body.dark-mode p,
-        body.dark-mode li,
-        body.dark-mode span,
-        body.dark-mode a,
-        body.dark-mode .text-slate-700,
-        body.dark-mode .text-slate-600,
-        body.dark-mode .text-slate-500 {
-            color: #e6eaf3 !important;
-        }
-        body.dark-mode .text-slate-400 {
-            color: #b6c3e0 !important;
-        }
-        body.dark-mode .text-blue-600,
-        body.dark-mode .text-blue-700 {
-            color: #7ab8ff !important;
-        }
-        body.dark-mode section#about {
-            background: #181c24 !important;
-        }
-        body.dark-mode #about h1,
-        body.dark-mode #about h2,
-        body.dark-mode #about h3,
-        body.dark-mode #about p,
-        body.dark-mode #about span,
-        body.dark-mode #about .text-slate-700,
-        body.dark-mode #about .text-slate-600,
-        body.dark-mode #about .text-slate-500 {
-            color: #f3f6fa !important;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.10);
-        }
-        body.dark-mode section#projects {
-            background: #181c24 !important;
-        }
-        body.dark-mode #projects h2,
-        body.dark-mode #projects h3,
-        body.dark-mode #projects p,
-        body.dark-mode #projects span,
-        body.dark-mode #projects .text-slate-700,
-        body.dark-mode #projects .text-slate-600,
-        body.dark-mode #projects .text-slate-500 {
-            color: #f3f6fa !important;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.10);
-        }
-        body.dark-mode #projects .section-title-divider {
-            background: linear-gradient(90deg, #4f8cff 0%, #ff6a88 100%) !important;
-            opacity: 0.95;
-        }
-        body.dark-mode section {
-            background: #181c24 !important;
-        }
-        body.dark-mode header {
-            background: #1a1e29 !important;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.25) !important;
-        }
-        body.dark-mode header span,
-        body.dark-mode header a,
-        body.dark-mode header .font-bold,
-        body.dark-mode header .text-xl {
-            color: #f3f6fa !important;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.10);
-        }
-    </style>
+    <title>Neeraj Chaudhari — Data & AI Specialist</title>
+    <meta name="description" content="Portfolio of Neeraj Chaudhari — Data & AI specialist building AWS data pipelines, LLM-based automation, and BI dashboards. $350K+ revenue generated through AI systems.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-slate-50 font-inter text-slate-800">
-    <!-- Light/Dark Mode Toggle Button -->
-    <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle light/dark mode">🌙</button>
-    <!-- Header/Nav -->
-    <header class="w-full bg-white shadow-sm sticky top-0 z-20">
-        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-            <div class="flex items-center gap-3">
-                <span class="font-bold text-xl">Neeraj Chaudhari</span>
-            </div>
-            <nav class="hidden md:flex gap-8 text-base font-medium">
-                <a href="#about" class="hover:text-blue-600">About</a>
-                <a href="#skills" class="hover:text-blue-600">Skills</a>
-                <a href="#projects" class="hover:text-blue-600">Projects</a>
-                <a href="#experience" class="hover:text-blue-600">Experience</a>
-                <a href="#contact" class="hover:text-blue-600">Contact</a>
+<body>
+    <!-- Background decoration -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">Neeraj<span class="accent">.</span></a>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#contact" class="nav-link">Contact</a>
             </nav>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Open menu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </button>
+            </div>
         </div>
     </header>
-    <!-- Hero/About Section -->
-    <section id="about" class="py-16 bg-white">
-        <div class="max-w-3xl mx-auto flex flex-col items-center text-center gap-6 px-4">
-            <img src="Neeraj.JPG" alt="Neeraj Chaudhari" class="profile-img mb-2" />
-            <h1 class="font-bold text-4xl mb-1">Neeraj Chaudhari</h1>
-            <p class="text-lg text-slate-600 mb-1" style="font-size:1.35rem;">MS in Data Science, Rutgers University</p>
-            <p class="text-slate-500 flex items-center justify-center" style="font-size:1.18rem;"><svg class="w-5 h-5 mr-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>New Brunswick, NJ</p>
-            <p class="text-lg text-slate-700 max-w-2xl" style="font-size:1.25rem;">
-                I'm an MS in Data Science student at Rutgers University passionate about transforming data into actionable insights. With expertise spanning data analysis, machine learning, and data engineering, I build comprehensive solutions from ETL pipelines and predictive models to interactive dashboards. I'm driven by the challenge of turning complex data into strategic business value through innovative analytics and scalable infrastructure.
-            </p>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <p class="hero-eyebrow"><span class="pulse-dot"></span>AI Engineer @ Lawn Buddies</p>
+                <h1 class="hero-title">Hi, I'm <span class="gradient-text">Neeraj Chaudhari</span></h1>
+                <p class="hero-role">Data &amp; AI Specialist — <span id="typed-role" class="typed-role"></span><span class="cursor-blink">|</span></p>
+                <p class="hero-description">
+                    I work across the full data lifecycle — from building AWS data pipelines and ETL workflows
+                    to deploying LLM-based automation and BI dashboards. I turn complex datasets into
+                    actionable guidance for product and engineering teams.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://github.com/Neeraj2606" target="_blank" rel="noopener" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.2.66.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/neeraj-chaudhari" target="_blank" rel="noopener" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.28c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.28h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.58h-3v-9h2.89v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.59v4.72z"/></svg>
+                    </a>
+                    <a href="mailto:cmneeraj.26@gmail.com" aria-label="Email">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="photo-ring">
+                    <img src="Neeraj.JPG" alt="Neeraj Chaudhari" class="profile-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- Impact stats -->
+        <div class="container">
+            <div class="stats-row">
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="350" data-prefix="$" data-suffix="K+">$0</span></h3>
+                    <p>Revenue generated by AI systems</p>
+                </div>
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="80" data-suffix="%">0</span></h3>
+                    <p>Reduction in support ticket volume</p>
+                </div>
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="1" data-suffix="M+">0</span></h3>
+                    <p>Yelp reviews analyzed with LLMs</p>
+                </div>
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="100" data-suffix="%">0</span></h3>
+                    <p>Lead qualification automated</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-12 bg-slate-50">
-        <div class="w-full max-w-full px-4">
-            <h2 class="font-bold text-2xl mb-8 text-center">Technical Skills</h2>
-            <hr class="section-title-divider" />
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
-                <div class="skills-section-group">
-                    <h3 class="text-center">Programming</h3>
-                    <div class="flex flex-wrap justify-center">
-                        <span class="exp-skill-pill">Python</span>
-                        <span class="exp-skill-pill">SQL</span>
-                        <span class="exp-skill-pill">R</span>
+    <!-- About -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+            <div class="about-content">
+                <p>
+                    I'm a versatile Data &amp; AI specialist with a Master's in Data Science from Rutgers University,
+                    currently building autonomous AI systems at Lawn Buddies in New Jersey. My experience spans the
+                    full data lifecycle — building AWS data pipelines and ETL workflows, deploying LLM-based
+                    automation, and shipping BI dashboards that leadership actually uses.
+                </p>
+                <p>
+                    I'm proficient in SQL, Python, and R, with a strong background in causal inference, experiment
+                    design, and KPI reporting. Most recently, I architected a multi-agent AI sales system that has
+                    generated over <strong>$350,000 in revenue to date</strong> — and I'm always looking for the next
+                    hard problem where data and AI can move the needle.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>AI Engineer</h3>
+                            <span class="timeline-badge current">Current</span>
+                        </div>
+                        <p class="timeline-company">Lawn Buddies — New Jersey</p>
+                        <p class="timeline-date">Jan 2026 – Present</p>
+                        <div class="tag-row">
+                            <span class="tag">Multi-Agent AI</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">FastAPI</span>
+                            <span class="tag">LLMs</span>
+                        </div>
+                        <ul class="timeline-description">
+                            <li>Generated <strong>$350,000+ in incremental revenue to date</strong> by architecting an autonomous multi-agent AI sales system to capture high-intent leads and execute proactive upselling.</li>
+                            <li>Implemented a multi-agent AI system to automate 100% of lead qualification and intent routing across SMS, chat, and email, reducing manual support ticket volume by 80%.</li>
+                            <li>Developed a predictive soil-moisture and watering advisory engine using Python (FastAPI) and meteorological APIs, synthesizing historical and real-time data into location-specific client recommendations.</li>
+                        </ul>
                     </div>
                 </div>
-                <div class="skills-section-group">
-                    <h3 class="text-center">Machine Learning & AI</h3>
-                    <div class="flex flex-wrap justify-center">
-                        <span class="exp-skill-pill">Scikit-Learn</span>
-                        <span class="exp-skill-pill">TensorFlow</span>
-                        <span class="exp-skill-pill">PyTorch</span>
-                        <span class="exp-skill-pill">Statistical Analysis</span>
-                        <span class="exp-skill-pill">EDA</span>
-                    </div>
-                </div>
-                <div class="skills-section-group">
-                    <h3 class="text-center">Data Engineering & Big Data</h3>
-                    <div class="flex flex-wrap justify-center">
-                        <span class="exp-skill-pill">AWS</span>
-                        <span class="exp-skill-pill">PySpark</span>
-                        <span class="exp-skill-pill">ETL</span>
-                        <span class="exp-skill-pill">Data Pipelines</span>
-                        <span class="exp-skill-pill">Cloud Computing</span>
-                    </div>
-                </div>
-                <div class="skills-section-group">
-                    <h3 class="text-center">Data Visualization & BI</h3>
-                    <div class="flex flex-wrap justify-center">
-                        <span class="exp-skill-pill">Pandas</span>
-                        <span class="exp-skill-pill">NumPy</span>
-                        <span class="exp-skill-pill">Matplotlib</span>
-                        <span class="exp-skill-pill">Seaborn</span>
-                        <span class="exp-skill-pill">Tableau</span>
-                        <span class="exp-skill-pill">Power BI</span>
-                        <span class="exp-skill-pill">Excel</span>
-                        <span class="exp-skill-pill">Streamlit</span>
-                    </div>
-                </div>
-                <div class="skills-section-group">
-                    <h3 class="text-center">Web & App Development</h3>
-                    <div class="flex flex-wrap justify-center">
-                        <span class="exp-skill-pill">Flask</span>
-                        <span class="exp-skill-pill">React.js</span>
-                    </div>
-                </div>
-                <div class="skills-section-group">
-                    <h3 class="text-center">Tools & Developer Environment</h3>
-                    <div class="flex flex-wrap justify-center">
-                        <span class="exp-skill-pill">Git</span>
-                        <span class="exp-skill-pill">Docker</span>
-                        <span class="exp-skill-pill">Jupyter Notebook</span>
-                        <span class="exp-skill-pill">VS Code</span>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Data Analyst Intern</h3>
+                        </div>
+                        <p class="timeline-company">The Head Story — Mumbai, India</p>
+                        <p class="timeline-date">Jun 2021 – Nov 2021</p>
+                        <div class="tag-row">
+                            <span class="tag">SQL</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Tableau</span>
+                            <span class="tag">Power BI</span>
+                        </div>
+                        <ul class="timeline-description">
+                            <li>Queried and transformed millions of user interaction records with SQL and Python to uncover insights into subscriber engagement and churn drivers.</li>
+                            <li>Designed and automated interactive Tableau and Power BI dashboards that visualized acquisition, retention, and conversion funnels for leadership.</li>
+                            <li>Partnered with product teams to test data-driven hypotheses and interpret funnel performance, increasing conversion rates.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-16 bg-white">
-        <div class="max-w-full px-4 xl:px-16">
-            <h2 class="font-bold text-2xl mb-8 text-center">Projects</h2>
-            <hr class="section-title-divider" />
-            
-            <!-- Projects Carousel -->
-            <div class="projects-carousel-container relative">
-                <div class="projects-carousel flex transition-transform duration-500 ease-in-out">
-                    <!-- Project 1 -->
-                    <div class="project-slide flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-4">
-                        <div class="project-card flex flex-col h-full project-item" data-index="0">
-                            <h3 class="text-xl font-bold mb-2">Clarity: AI-Powered Data Quality Platform</h3>
-                            <div class="flex flex-wrap gap-2 mb-2 skills-interactive">
-                                <span class="exp-skill-pill">Python</span>
-                                <span class="exp-skill-pill">Streamlit</span>
-                                <span class="exp-skill-pill">Great Expectations</span>
-                                <span class="exp-skill-pill">Docker</span>
+    <!-- Projects -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+            <div class="carousel-wrapper">
+                <div class="projects-carousel" id="projects-carousel">
+                    <div class="project-slide">
+                        <article class="project-card" data-index="0">
+                            <h3>DineSafe: Public Health &amp; Allergy Dining Advisor</h3>
+                            <div class="tag-row tag-row-scroll">
+                                <span class="tag">Python</span>
+                                <span class="tag">DuckDB</span>
+                                <span class="tag">AWS</span>
+                                <span class="tag">LLMs</span>
+                                <span class="tag">Tableau</span>
                             </div>
-                            <p class="text-slate-700 mb-2">Developed a full-stack data quality platform to automate data cleaning, profiling, and validation for enterprise datasets. Led the design and implementation of an AI-powered fuzzy duplicate detection system and integrated Great Expectations for robust validation. The platform reduced data cleaning time by 60% and improved data quality scores by 25% for client datasets, enabling teams to make faster, more reliable business decisions.</p>
-                            <a href="https://github.com/Neeraj2606/Clarity-Application" target="_blank" class="text-blue-600 hover:underline font-medium mt-auto">View on GitHub</a>
-                        </div>
+                            <p>Built an end-to-end data pipeline using Python, DuckDB, and AWS (S3, Glue, Athena) to unify millions of structured and unstructured inspection records. Deployed LLM-based analytics to extract and classify allergen and safety data from over 1M Yelp reviews, publishing findings through an interactive Tableau dashboard with an AI-powered "Allergy Friendliness Score".</p>
+                            <a href="https://github.com/Neeraj2606" target="_blank" rel="noopener" class="project-link">View on GitHub →</a>
+                        </article>
                     </div>
-                    
-                    <!-- Project 2 -->
-                    <div class="project-slide flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-4">
-                        <div class="project-card flex flex-col h-full project-item" data-index="1">
-                            <h3 class="text-xl font-bold mb-2">Fast Tweet Search Application</h3>
-                            <div class="flex flex-wrap gap-2 mb-2 skills-interactive">
-                                <span class="exp-skill-pill">Python</span>
-                                <span class="exp-skill-pill">Couchbase</span>
-                                <span class="exp-skill-pill">PostgreSQL</span>
-                                <span class="exp-skill-pill">Streamlit</span>
+                    <div class="project-slide">
+                        <article class="project-card" data-index="1">
+                            <h3>Clarity: AI-Powered Data Quality &amp; Validation Platform</h3>
+                            <div class="tag-row tag-row-scroll">
+                                <span class="tag">Python</span>
+                                <span class="tag">Streamlit</span>
+                                <span class="tag">Great Expectations</span>
+                                <span class="tag">dbt</span>
                             </div>
-                            <p class="text-slate-700 mb-2">Engineered a scalable system for processing and storing over 1 million tweets and 500,000 user records, utilizing Couchbase and PostgreSQL for efficient storage and Streamlit for an interactive search interface. Implemented advanced data retrieval techniques, reducing query latency by 70% and enabling real-time analytics for large-scale datasets, significantly improving user experience and data accessibility.</p>
-                            <a href="https://github.com/Neeraj2606/Tweet_Search" target="_blank" class="text-blue-600 hover:underline font-medium mt-auto">View on GitHub</a>
-                        </div>
+                            <p>Engineered a full-stack analytics application in Python and Streamlit to streamline data cleaning and profiling workflows for analysts and product teams. Integrated Great Expectations and dbt-style validation pipelines to enforce data integrity rules, improving trust in experimental data by 70%.</p>
+                            <a href="https://github.com/Neeraj2606/Clarity-Application" target="_blank" rel="noopener" class="project-link">View on GitHub →</a>
+                        </article>
                     </div>
-                    
-                    <!-- Project 3 -->
-                    <div class="project-slide flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-4">
-                        <div class="project-card flex flex-col h-full project-item" data-index="2">
-                            <h3 class="text-xl font-bold mb-2">Causal Impact of Growth-Mindset</h3>
-                            <div class="flex flex-wrap gap-2 mb-2 skills-interactive">
-                                <span class="exp-skill-pill">R</span>
-                                <span class="exp-skill-pill">Python</span>
-                                <span class="exp-skill-pill">Statistical Analysis</span>
-                                <span class="exp-skill-pill">Causal Inference</span>
+                    <div class="project-slide">
+                        <article class="project-card" data-index="2">
+                            <h3>Causal Impact of Growth-Mindset Intervention</h3>
+                            <div class="tag-row tag-row-scroll">
+                                <span class="tag">R</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">Causal Inference</span>
+                                <span class="tag">A/B Testing</span>
                             </div>
-                            <p class="text-slate-700 mb-2">Analyzed data for over 10,000 students to evaluate a growth-mindset intervention. Applied OLS regression and propensity score analysis to estimate causal effects on academic achievement, demonstrating a 0.41 standard deviation improvement. The project's results informed policy recommendations and were presented at an academic conference, showcasing the impact of data-driven evaluation in education.</p>
-                            <a href="https://github.com/Neeraj2606/causal-impact-growth-mindset" target="_blank" class="text-blue-600 hover:underline font-medium mt-auto">View on GitHub</a>
-                        </div>
+                            <p>Processed multi-school performance datasets using R and Python with statistical pre-processing, outlier treatment, and cohort alignment. Designed and evaluated A/B-style intervention effects with OLS regression and propensity score matching, quantifying a 0.41 SD improvement in achievement outcomes.</p>
+                            <a href="https://github.com/Neeraj2606/causal-impact-growth-mindset" target="_blank" rel="noopener" class="project-link">View on GitHub →</a>
+                        </article>
                     </div>
-                    
-                    <!-- Project 4 - DineSafe -->
-                    <div class="project-slide flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-4">
-                        <div class="project-card flex flex-col h-full project-item" data-index="3">
-                            <h3 class="text-xl font-bold mb-2">DineSafe: Public Health & Allergy Dining Advisor</h3>
-                            <div class="flex flex-wrap gap-2 mb-2 skills-interactive">
-                                <span class="exp-skill-pill">Python</span>
-                                <span class="exp-skill-pill">AWS</span>
-                                <span class="exp-skill-pill">Large Language Models (LLMs)</span>
-                                <span class="exp-skill-pill">Tableau</span>
-                                <span class="exp-skill-pill">ETL</span>
+                    <div class="project-slide">
+                        <article class="project-card" data-index="3">
+                            <h3>Fast Tweet Search Application</h3>
+                            <div class="tag-row tag-row-scroll">
+                                <span class="tag">Python</span>
+                                <span class="tag">Couchbase</span>
+                                <span class="tag">PostgreSQL</span>
+                                <span class="tag">Streamlit</span>
                             </div>
-                            <p class="text-slate-700 mb-2">Engineered an end-to-end public health platform by orchestrating a data unification pipeline for millions of official NYC health inspection records and unstructured Yelp reviews, leveraging Python and AWS for high-performance ETL. Deployed the Gemini LLM to analyze over 1 million reviews, extracting critical safety information like allergen mentions and foodborne illness reports. The project culminated in an interactive Tableau dashboard that provides the public with a novel, AI-powered "Allergy Friendliness Score" to make safer, more informed dining choices.</p>
-                            <a href="#" target="_blank" class="text-blue-600 hover:underline font-medium mt-auto">View on GitHub</a>
-                        </div>
+                            <p>Engineered a scalable system for processing and storing over 1 million tweets and 500,000 user records, utilizing Couchbase and PostgreSQL for efficient storage and Streamlit for an interactive search interface. Advanced data retrieval techniques reduced query latency by 70%, enabling real-time analytics on large-scale datasets.</p>
+                            <a href="https://github.com/Neeraj2606/Tweet_Search" target="_blank" rel="noopener" class="project-link">View on GitHub →</a>
+                        </article>
                     </div>
                 </div>
-                
-                <!-- Navigation Dots -->
-                <div class="flex justify-center mt-8 space-x-2">
-                    <button class="project-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors duration-200" data-slide="0"></button>
-                    <button class="project-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors duration-200" data-slide="1"></button>
-                    <button class="project-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors duration-200" data-slide="2"></button>
-                    <button class="project-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors duration-200" data-slide="3"></button>
-                </div>
-                
-                <!-- Navigation Arrows -->
-                <button class="project-nav-btn absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-700 hover:text-gray-900 p-2 rounded-full shadow-lg transition-all duration-200" id="prev-project">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                    </svg>
+                <button class="carousel-btn carousel-prev" id="prev-project" aria-label="Previous project">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>
                 </button>
-                <button class="project-nav-btn absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-700 hover:text-gray-900 p-2 rounded-full shadow-lg transition-all duration-200" id="next-project">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
+                <button class="carousel-btn carousel-next" id="next-project" aria-label="Next project">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
                 </button>
             </div>
+            <div class="carousel-dots" id="carousel-dots"></div>
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="py-16 bg-slate-50">
-        <div class="section-card">
-            <h2 class="font-bold text-2xl mb-8 text-center">Experience</h2>
-            <hr class="section-title-divider" />
-            <div class="flex flex-col gap-6 w-full">
-                <div class="bg-transparent rounded-2xl shadow-none p-0">
-                    <h3 class="text-lg font-semibold mb-1">Data Analyst Intern</h3>
-                    <p class="text-slate-600 font-medium mb-1">The Head Story | Jun 2021 – Nov 2021</p>
-                    <div class="flex flex-wrap gap-2 mb-2 skills-interactive">
-                        <span class="exp-skill-pill">SQL</span>
-                        <span class="exp-skill-pill">Python</span>
-                        <span class="exp-skill-pill">Power BI</span>
-                        <span class="exp-skill-pill">Data Analysis</span>
+    <!-- Skills -->
+    <section id="skills" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Data Analysis &amp; Experimentation</h3>
+                    <div class="tag-row">
+                        <span class="tag">A/B Testing</span>
+                        <span class="tag">Hypothesis Design</span>
+                        <span class="tag">Statistical Modeling</span>
+                        <span class="tag">Causal Inference</span>
+                        <span class="tag">KPI Reporting</span>
+                        <span class="tag">User Behavior Analysis</span>
+                        <span class="tag">Data Storytelling</span>
                     </div>
-                    <ul class="text-slate-700 list-disc ml-6">
-                        <li>Developed and automated Power BI dashboards and weekly reporting pipelines, reducing manual effort by 40% and enabling real-time tracking of marketing and product KPIs.</li>
-                        <li>Performed advanced data analysis using SQL and Python to uncover actionable insights on user acquisition, conversion funnels, and retention, directly influencing business strategy and campaign optimization.</li>
-                        <li>Collaborated with cross-functional teams to define requirements, streamline data workflows, and deliver training that improved dashboard adoption by 30% and ensured smooth onboarding for future analysts.</li>
-                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>AI &amp; LLM Engineering</h3>
+                    <div class="tag-row">
+                        <span class="tag">Multi-Agent Systems</span>
+                        <span class="tag">LLM Automation</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">Predictive Modeling</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Programming &amp; Tools</h3>
+                    <div class="tag-row">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">R</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">dbt</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases &amp; Visualization</h3>
+                    <div class="tag-row">
+                        <span class="tag">BigQuery</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Snowflake</span>
+                        <span class="tag">Tableau</span>
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Mode Analytics</span>
+                        <span class="tag">Looker</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Cloud &amp; Data Engineering</h3>
+                    <div class="tag-row">
+                        <span class="tag">AWS</span>
+                        <span class="tag">ETL Pipelines</span>
+                        <span class="tag">Data Modeling</span>
+                        <span class="tag">Data Validation</span>
+                        <span class="tag">Streamlit</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Education Section -->
-    <section id="education" class="py-16 bg-slate-50">
-        <div class="section-card">
-            <h2 class="font-bold text-2xl mb-8 text-center">Education</h2>
-            <hr class="section-title-divider" />
-            <div class="mb-8">
-                <h3 class="text-xl font-bold mb-1">Master of Science in Data Science</h3>
-                <p class="text-slate-500 font-medium mb-1">Rutgers University – New Brunswick</p>
-                <p class="text-slate-400 mb-1">Sep. 2023 – May 2025</p>
-                <p class="text-slate-700"><strong>Relevant Coursework:</strong> Probability and Statistical Inference, Financial Data Mining, Database Management, Natural Language Processing, Data Structures and Algorithms, Statistical Modeling, Regression and Time Series Analysis, Data Analysis and Visualization.</p>
-            </div>
-            <div>
-                <h3 class="text-xl font-bold mb-1">BTech in Electronics and Telecommunication</h3>
-                <p class="text-slate-500 font-medium mb-1">KJ Somaiya College of Engineering</p>
-                <p class="text-slate-400 mb-1">Aug. 2019 – May 2023</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 bg-slate-50">
-        <div class="section-card max-w-5xl mx-auto px-4">
-            <h2 class="font-bold text-2xl mb-6 text-center" style="font-size:2.3rem;">Get In Touch</h2>
-            <hr class="section-title-divider" />
-            <p class="text-base text-slate-700 mb-6 text-center" style="font-size:1.25rem;">I'm currently seeking new opportunities and am open to messages. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
-            <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-base">
-                <div class="flex items-center gap-2">
-                    <span class="icon-bg">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.2 2.2z"/>
-                        </svg>
-                    </span>
-                    <span>(732) 558-8250</span>
+    <!-- Education -->
+    <section id="education" class="section">
+        <div class="container">
+            <h2 class="section-title">Edu<span class="gradient-text">cation</span></h2>
+            <div class="education-grid">
+                <div class="education-card">
+                    <h3>Master of Science in Data Science</h3>
+                    <p class="education-school">Rutgers University — New Brunswick, NJ</p>
+                    <p class="education-date">Sep 2023 – Oct 2025</p>
+                    <p class="education-detail"><strong>Relevant Coursework:</strong> Probability and Statistical Inference, Financial Data Mining, Database Management, Natural Language Processing, Data Structures and Algorithms, Statistical Modeling, Regression and Time Series Analysis, Data Analysis and Visualization.</p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span class="icon-bg">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                        </svg>
-                    </span>
-                    <a href="mailto:cmneeraj.26@gmail.com" class="text-blue-700 hover:underline">cmneeraj.26@gmail.com</a>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="icon-bg">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.28c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.28h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.58h-3v-9h2.89v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.59v4.72z"/>
-                        </svg>
-                    </span>
-                    <a href="https://linkedin.com/in/neeraj-chaudhari" target="_blank" rel="noopener" class="text-blue-700 hover:underline">linkedin.com/in/neeraj-chaudhari</a>
+                <div class="education-card">
+                    <h3>BTech in Electronics and Telecommunication</h3>
+                    <p class="education-school">K J Somaiya College of Engineering — Mumbai</p>
+                    <p class="education-date">Aug 2019 – May 2023</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <script>
-        // Enhanced interactive features
-        class PortfolioApp {
-            constructor() {
-                this.init();
-            }
+    <!-- Contact -->
+    <section id="contact" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+            <p class="contact-lead">I'm open to new opportunities and conversations. Whether you have a question or just want to say hi, I'll do my best to get back to you!</p>
+            <div class="contact-cards">
+                <a href="mailto:cmneeraj.26@gmail.com" class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">cmneeraj.26@gmail.com</span>
+                </a>
+                <a href="tel:+17325588250" class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.2 2.2z"/></svg>
+                    <span class="contact-label">Phone</span>
+                    <span class="contact-value">+1 (732) 558-8250</span>
+                </a>
+                <a href="https://linkedin.com/in/neeraj-chaudhari" target="_blank" rel="noopener" class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.28c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.79 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.28h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.58h-3v-9h2.89v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.59v4.72z"/></svg>
+                    <span class="contact-label">LinkedIn</span>
+                    <span class="contact-value">neeraj-chaudhari</span>
+                </a>
+                <a href="https://github.com/Neeraj2606" target="_blank" rel="noopener" class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.2.66.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-value">Neeraj2606</span>
+                </a>
+            </div>
+        </div>
+    </section>
 
-            init() {
-                this.setupMobileMenu();
-                this.setupSmoothScrolling();
-                this.setupAnimations();
-                this.setupInteractiveElements();
-                this.setupTypingEffect();
-                this.setupProjectFilters();
-            }
+    <footer class="footer">
+        <p>© <span id="year"></span> Neeraj Chaudhari · Jersey City, NJ · Built with care and lots of data.</p>
+    </footer>
 
-            setupMobileMenu() {
-                const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-                const mobileMenu = document.getElementById('mobile-menu');
-                if (mobileMenuBtn && mobileMenu) {
-                    mobileMenuBtn.addEventListener('click', () => {
-                        mobileMenu.classList.toggle('hidden');
-                        // Add animation
-                        if (!mobileMenu.classList.contains('hidden')) {
-                            mobileMenu.style.animation = 'slideDown 0.3s ease-out';
-                        }
-                    });
-
-                    document.querySelectorAll('#mobile-menu a').forEach(link => {
-                        link.addEventListener('click', () => {
-                            mobileMenu.classList.add('hidden');
-                        });
-                    });
-                }
-            }
-
-            setupSmoothScrolling() {
-                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                    anchor.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        const target = document.querySelector(this.getAttribute('href'));
-                        if (target) {
-                            target.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'start'
-                            });
-                        }
-                    });
-                });
-            }
-
-            setupAnimations() {
-                const observerOptions = {
-                    threshold: 0.1,
-                    rootMargin: '0px 0px -50px 0px'
-                };
-
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('fade-in');
-                        }
-                    });
-                }, observerOptions);
-
-                document.querySelectorAll('section, .skill-category, .project-card').forEach(el => {
-                    observer.observe(el);
-                });
-            }
-
-            setupInteractiveElements() {
-                // Add hover effects to skill tags
-                document.querySelectorAll('.skill-tag, .tech-tag').forEach(tag => {
-                    tag.addEventListener('mouseenter', function() {
-                        this.style.transform = 'scale(1.05) translateY(-2px)';
-                        this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
-                    });
-                    
-                    tag.addEventListener('mouseleave', function() {
-                        this.style.transform = 'scale(1) translateY(0)';
-                        this.style.boxShadow = 'none';
-                    });
-                });
-
-                // Add click effects to buttons
-                document.querySelectorAll('.btn, a[href^="mailto:"]').forEach(btn => {
-                    btn.addEventListener('click', function(e) {
-                        // Create ripple effect
-                        const ripple = document.createElement('span');
-                        const rect = this.getBoundingClientRect();
-                        const size = Math.max(rect.width, rect.height);
-                        const x = e.clientX - rect.left - size / 2;
-                        const y = e.clientY - rect.top - size / 2;
-                        
-                        ripple.style.width = ripple.style.height = size + 'px';
-                        ripple.style.left = x + 'px';
-                        ripple.style.top = y + 'px';
-                        ripple.classList.add('ripple');
-                        
-                        this.appendChild(ripple);
-                        setTimeout(() => ripple.remove(), 600);
-                    });
-                });
-            }
-
-            setupTypingEffect() {
-                const heroTitle = document.querySelector('.hero-title');
-                if (heroTitle) {
-                    const text = heroTitle.textContent;
-                    heroTitle.textContent = '';
-                    
-                    let i = 0;
-                    const typeWriter = () => {
-                        if (i < text.length) {
-                            heroTitle.textContent += text.charAt(i);
-                            i++;
-                            setTimeout(typeWriter, 100);
-                        }
-                    };
-                    
-                    // Start typing effect after a delay
-                    setTimeout(typeWriter, 500);
-                }
-            }
-
-            setupProjectFilters() {
-                // Add filter functionality for projects
-                const filterButtons = document.createElement('div');
-                filterButtons.className = 'flex justify-center space-x-4 mb-8';
-                filterButtons.innerHTML = `
-                    <button class="filter-btn active px-4 py-2 rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition-colors" data-filter="all">All</button>
-                    <button class="filter-btn px-4 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" data-filter="python">Python</button>
-                    <button class="filter-btn px-4 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" data-filter="r">R</button>
-                    <button class="filter-btn px-4 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" data-filter="ml">Machine Learning</button>
-                `;
-                
-                const projectsSection = document.querySelector('#projects .max-w-4xl');
-                projectsSection.insertBefore(filterButtons, projectsSection.firstChild.nextSibling);
-
-                // Add filter functionality
-                document.querySelectorAll('.filter-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const filter = btn.dataset.filter;
-                        
-                        // Update active button
-                        document.querySelectorAll('.filter-btn').forEach(b => {
-                            b.classList.remove('active', 'bg-slate-200', 'text-slate-700');
-                            b.classList.add('bg-slate-100', 'text-slate-600');
-                        });
-                        btn.classList.add('active', 'bg-slate-200', 'text-slate-700');
-                        btn.classList.remove('bg-slate-100', 'text-slate-600');
-
-                        // Filter projects
-                        document.querySelectorAll('.project-card').forEach(card => {
-                            const tags = card.textContent.toLowerCase();
-                            if (filter === 'all' || tags.includes(filter)) {
-                                card.style.display = 'block';
-                                card.style.animation = 'fadeIn 0.5s ease-out';
-                            } else {
-                                card.style.display = 'none';
-                            }
-                        });
-                    });
-                });
-            }
-        }
-
-        // Initialize the app when DOM is loaded
-        document.addEventListener('DOMContentLoaded', () => {
-            new PortfolioApp();
-            // Only attach event to the static button
-            var btn = document.getElementById('theme-toggle-btn');
-            if (btn) {
-                btn.onclick = function() {
-                    document.body.classList.toggle('dark-mode');
-                    btn.innerHTML = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
-                };
-            }
-        });
-
-        // Add CSS for new animations
-        const style = document.createElement('style');
-        style.textContent = `
-             @keyframes slideDown {
-                 from { opacity: 0; transform: translateY(-10px); }
-                 to { opacity: 1; transform: translateY(0); }
-             }
-             
-             @keyframes ripple {
-                 to { transform: scale(4); opacity: 0; }
-             }
-             
-             .ripple {
-                 position: absolute;
-                 border-radius: 50%;
-                 background: rgba(255,255,255,0.6);
-                 transform: scale(0);
-                 animation: ripple 0.6s linear;
-                 pointer-events: none;
-             }
-             
-             .skill-tag, .tech-tag {
-                 transition: all 0.3s ease;
-                 cursor: pointer;
-             }
-             
-             .project-card {
-                 transition: all 0.3s ease;
-             }
-             
-             .filter-btn {
-                 transition: all 0.3s ease;
-             }
-         `;
-         document.head.appendChild(style);
-    </script>
-    <script>
-  // Fallback: ensure theme toggle always works
-  document.addEventListener('DOMContentLoaded', function() {
-    var btn = document.getElementById('theme-toggle-btn');
-    if (btn) {
-      btn.onclick = function() {
-        document.body.classList.toggle('dark-mode');
-        btn.innerHTML = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
-      };
-    }
-  });
-  
-  // Projects Carousel Functionality
-  document.addEventListener('DOMContentLoaded', function() {
-    const carousel = document.querySelector('.projects-carousel');
-    const slides = document.querySelectorAll('.project-slide');
-    const projectItems = document.querySelectorAll('.project-item');
-    const dots = document.querySelectorAll('.project-dot');
-    const prevBtn = document.getElementById('prev-project');
-    const nextBtn = document.getElementById('next-project');
-    
-    let currentSlide = 0;
-    const totalSlides = slides.length;
-    
-    // Initialize carousel
-    function initCarousel() {
-      if (!carousel) return;
-      
-      // Set initial position
-      updateCarousel();
-      
-      // Add event listeners
-      if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
-      if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
-      
-      // Add dot event listeners
-      dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => goToSlide(index));
-      });
-      
-      // Auto-advance carousel every 6 seconds
-      setInterval(() => {
-        goToSlide(currentSlide + 1);
-      }, 6000);
-    }
-    
-    function goToSlide(slideIndex) {
-      currentSlide = slideIndex;
-      
-      // Handle wrap-around
-      if (currentSlide < 0) currentSlide = totalSlides - 1;
-      if (currentSlide >= totalSlides) currentSlide = 0;
-      
-      updateCarousel();
-    }
-    
-    function updateCarousel() {
-      // Calculate slide width and offset for centering
-      let slideWidth, offset;
-      if (window.innerWidth >= 1024) {
-        // Desktop: show 3 projects, center the middle one
-        slideWidth = 33.333;
-        offset = 33.333; // Offset to center the first slide
-      } else if (window.innerWidth >= 768) {
-        // Tablet: show 2 projects, center the first one
-        slideWidth = 50;
-        offset = 25; // Offset to center the first slide
-      } else {
-        // Mobile: show 1 project, no offset needed
-        slideWidth = 100;
-        offset = 0;
-      }
-      
-      const translateX = -(currentSlide * slideWidth) + offset;
-      
-      carousel.style.transform = `translateX(${translateX}%)`;
-      
-      // Update project highlighting
-      projectItems.forEach((item, index) => {
-        item.classList.remove('center');
-        if (index === currentSlide) {
-          item.classList.add('center');
-        }
-      });
-      
-      // Update active dot
-      dots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === currentSlide);
-      });
-    }
-    
-    // Initialize on load
-    initCarousel();
-    
-    // Update on window resize
-    window.addEventListener('resize', updateCarousel);
-  });
-</script>
+    <script src="script.js"></script>
 </body>
 </html>
