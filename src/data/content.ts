@@ -78,7 +78,7 @@ export const projects: Project[] = [
     title: 'Digital Patient Intake: AI-Assisted Clinical Admin Dashboard',
     tags: ['TanStack Start', 'React 19', 'Supabase', 'Claude AI', 'TypeScript'],
     description:
-      'Built a full-stack staff-facing dashboard for reviewing, triaging, and scheduling patient intake forms, using TanStack Start (React 19), a Supabase/Postgres backend, and Zod schemas mapped 1:1 to the SQL columns. Wired in three server-side Claude features — an AI triage summary that flags drug/allergy conflicts and urgency, insurance-card vision scanning, and plain-language smart-fill — all rate-limited and Zod-validated, with every approve/reject/reschedule action written to an audit log that powers the dashboard metrics.',
+      'Full-stack staff dashboard for clinical intake triage, built on TanStack Start (React 19) with file-based routing and typed server functions over a Supabase/Postgres backend. Forms run on react-hook-form with Zod schemas mapped one-to-one to the SQL columns for end-to-end type safety. Integrated three server-side Claude capabilities: an AI triage summary that surfaces urgency levels and drug/allergy conflict flags, vision-based insurance card extraction, and natural-language smart-fill for medical history. Hardened the AI endpoints with per-visitor and global rate limiting plus Zod-validated structured outputs, and instrumented an append-only audit log that drives the review-time and activity metrics on the dashboard.',
     link: 'https://github.com/Neeraj2606/digital-patient-intake',
   },
   {
